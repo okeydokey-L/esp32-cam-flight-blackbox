@@ -1,15 +1,22 @@
 # ESP32-CAM 航模黑匣子（图像 + 六轴姿态同步记录仪）
 
-专为固定翼 / 航模试飞与炸机复盘设计的轻量化黑匣子工程。支持 **PlatformIO** 与 **Arduino IDE** 双环境直接编译，无需安装繁琐的第三方传感器库。
+[![Platform](https://img.shields.io/badge/Hardware-ESP32--CAM%20%2B%20MPU6050-2b5b84?style=flat-square)](./esp32_blackbox/esp32_blackbox.ino)
+[![Build](https://img.shields.io/badge/Build-PlatformIO%20%7C%20Arduino_IDE-00979d?style=flat-square)](./platformio.ini)
+[![Python](https://img.shields.io/badge/HUD_Composer-Python%20%2B%20OpenCV-3776ab?style=flat-square)](./tools/compose_blackbox_video.py)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3f4a36?style=flat-square)](./LICENSE)
+
+专为固定翼 / 航模试飞与炸机复盘设计的轻量化黑匣子工程：支持 **PlatformIO** 与 **Arduino IDE** 双环境零第三方库直接编译，双核同步记录第一视角 JPEG 序列帧与 50Hz 六轴姿态数据，并配套 Python 上位机脚本一键合成带人工地平线 HUD 与过载曲线的复盘 MP4 视频。  
+*A lightweight RC aircraft flight blackbox built on ESP32-CAM + MPU6050 (zero third-party firmware dependencies), paired with a Python HUD video composer that overlays an artificial horizon, attitude telemetry, and G-load curve onto flight footage.*
 
 ---
 
 ## 1. 工程目录结构
 
 ```text
-esp32_blackbox/
+esp32-cam-flight-blackbox/
 ├── platformio.ini                     # PlatformIO 配置（指向 esp32_blackbox 目录）
-├── README.md                          # 本说明文档
+├── README.md                          # 说明文档
+├── LICENSE                            # MIT 开源协议
 ├── esp32_blackbox/
 │   └── esp32_blackbox.ino             # 完整双核固件（Arduino IDE / PlatformIO 共用）
 └── tools/
@@ -97,3 +104,9 @@ esp32_blackbox/
    python tools/compose_blackbox_video.py E:\flight_001 -o flight_001_hud.mp4
    ```
 3. 脚本会自动读取 `telemetry.csv` 和所有序列帧，按真实时间戳计算帧率（或支持 `--fps 10` 指定输出帧率），在画面中央叠加**人工地平线（Roll/Pitch 指示器）**、左上角叠加**飞行时间与姿态数值**、右下角叠加**实时合过载 G 值曲线条与峰值标记**，并输出标准 `MP4` 视频。
+
+---
+
+## 开源协议 · License
+
+本项目基于 [MIT License](./LICENSE) 开源。
