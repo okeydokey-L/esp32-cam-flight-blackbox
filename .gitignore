@@ -1,0 +1,22 @@
+# PlatformIO / Arduino build artifacts
+.pio/
+.vscode/
+*.elf
+*.bin
+*.hex
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sample outputs / flight logs
+flight_*/
+*.mp4
+*.avi
+*.jpg
+
+# OS
+.DS_Store
+Thumbs.db
